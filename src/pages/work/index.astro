@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const studies = [
+  {
+    href: '/work/ibis-window-frames/',
+    title: 'SQL window frames in Ibis',
+    tags: ['Ibis', 'Python', 'SQL'],
+    blurb:
+      'A long-running coding task adding SQL:2011 GROUPS frames and frame exclusion to Ibis windows — with per-backend compilation or verified rewrites.',
+  },
+  {
+    href: '/work/sklearn-fit-callbacks/',
+    title: 'Fit callbacks across scikit-learn',
+    tags: ['scikit-learn', 'Python'],
+    blurb:
+      'Extending a fit-callback framework from one logistic-regression solver to 18 linear-model estimators — every logistic solver, GLMs, Huber, coordinate descent, SGD, and CV variants — with exact iteration accounting and objective reporting.',
+  },
+  {
+    href: '/work/statsmodels-effects/',
+    title: 'A marginaleffects API for statsmodels',
+    tags: ['statsmodels', 'Python', 'Statistics'],
+    blurb:
+      'Specifying get_effects(): marginal effects, contrasts, and inference for 29 formula-fit model classes, pooled across multiple imputation.',
+  },
+  {
+    href: '/work/dask-shared-reductions/',
+    title: 'Shared reductions in Dask',
+    tags: ['Dask', 'Python', 'Query optimization'],
+    blurb:
+      'Reworking the dataframe optimizer so sibling reductions share one pass over the data — identical results, bounded task counts.',
+  },
+  {
+    href: '/work/transfer-learning-classification/',
+    title: 'Transfer learning for image classification',
+    tags: ['Keras', 'TensorFlow', 'Deep learning'],
+    blurb:
+      'Trained and compared four pre-trained CNNs (ResNet50, ResNet101, EfficientNetB0, VGG16) to classify six scene categories.',
+  },
+  {
+    href: '/work/data-science-final-projects/',
+    title: 'Graduate data science final projects',
+    tags: ['Python', 'Machine learning'],
+    blurb:
+      'Three USC graduate final projects: NBA MVP prediction with logistic regression, image segmentation, and a stacked-ensemble data mining competition.',
+  },
+  {
+    href: '/work/dsci-550-big-data-presentation/',
+    title: 'Big Data: How Do Your Data Grow?',
+    tags: ['DSCI 550', 'Data management'],
+    blurb:
+      'A reading presentation for DSCI 550 (Data Science at Scale) on Clifford Lynch’s article about long-term data management and data stewards.',
+  },
+];
+---
+
+<Base
+  title="Work"
+  description="Case studies by Michael Boyd: long-running coding tasks for open-source Python libraries, machine-learning projects, graduate data science work, and a presentation on big-data stewardship."
+/>
+
+<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+  <h1 class="text-4xl font-bold tracking-tight text-ink-950">Work</h1>
+  <p class="mt-4 max-w-2xl text-ink-600">
+    Long-running coding-task design for open-source Python libraries, plus machine-learning projects and
+    graduate coursework from my data science studies — including a slide presentation on big-data
+    stewardship. Each case study covers the problem, my approach, and how the work was verified.
+  </p>
+
+  <div class="mt-10 grid gap-6 sm:grid-cols-2">
+    {
+      studies.map((s) => (
+        <a
+          href={s.href}
+          class="group rounded-xl border border-ink-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+        >
+          <h2 class="text-lg font-semibold text-ink-950 group-hover:text-accent-700">{s.title}</h2>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {s.tags.map((t) => (
+              <span class="rounded-full bg-ink-100 px-2.5 py-0.5 text-xs font-medium text-ink-600">
+                {t}
+              </span>
+            ))}
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-ink-600">{s.blurb}</p>
+        </a>
+      ))
+    }
+  </div>
+</section>

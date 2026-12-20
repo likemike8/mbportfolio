@@ -1,0 +1,39 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+---
+
+<CaseStudy
+  title="Graduate data science final projects"
+  description="Three USC graduate final projects spanning NBA MVP prediction with logistic regression, image segmentation, and a stacked-ensemble data mining competition."
+  tags={['Python', 'Machine learning']}
+>
+  <h2>DSCI 510 — Predicting NBA MVP winners</h2>
+  <p>
+    Final project for Principles of Programming for Data Science: predicted NBA MVP winners with logistic
+    regression, building features from player and team season statistics, fitting the model, and evaluating
+    it against actual MVP outcomes. Delivered as a full analysis notebook with a written report.
+  </p>
+
+  <h2>DSCI 552 — Image segmentation</h2>
+  <p>
+    Final project for Machine Learning for Data Science: built an image-segmentation pipeline on a large
+    image dataset, from data loading and preprocessing through model training and evaluation, at a scale
+    that required attention to memory and throughput. Delivered as a notebook and written report, developed
+    in a version-controlled classroom repository.
+  </p>
+
+  <h2>DSCI 553 — Stacked-ensemble competition</h2>
+  <p>
+    Project for Foundations and Applications of Data Mining: a prediction competition solved with stacked
+    ensembles — roughly twenty experiment scripts combining XGBoost and random-forest bases,
+    feature-selection variants, bagging, alternating least squares, and stacking layers, iterated against a
+    public leaderboard-style validation split. The work demonstrates systematic experiment management: every
+    variant isolated, logged, and comparable.
+  </p>
+
+  <h2>Common thread</h2>
+  <p>
+    Each project followed the same discipline: explicit acceptance criteria, reproducible notebooks or
+    scripts, and evaluation designed before modeling began.
+  </p>
+</CaseStudy>

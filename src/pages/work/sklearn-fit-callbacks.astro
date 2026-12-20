@@ -1,0 +1,50 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+---
+
+<CaseStudy
+  title="Fit callbacks across scikit-learn"
+  description="A long-running coding task: extend scikit-learn's fit-callback framework — live inspection and control of an estimator while it trains — from one solver to 18 linear-model estimators, covering every LogisticRegression solver, the GLM and Huber regressors, the coordinate-descent family, the SGD estimators, and their cross-validated variants. I wrote the specification, the test suite, and a reference implementation against a pinned scikit-learn commit; it is not merged upstream."
+  metaDescription="A long-running coding task: extend scikit-learn's fit-callback framework — live inspection and control of an estimator while it trains — from one solver to 18 linear-model estimators."
+  tags={['scikit-learn', 'Python', 'Long-running coding task']}
+>
+  <h2>The problem</h2>
+  <p>
+    scikit-learn's callback framework let observers watch and interrupt a fit, but among the linear
+    models only <code>LogisticRegression</code> with the lbfgs solver supported it. The task: extend it
+    to all <code>LogisticRegression</code> solvers, Poisson/Gamma/Tweedie/Huber
+    regressors, Lasso/ElasticNet (including multi-task and CV variants), the SGD family, and
+    <code>LogisticRegressionCV</code> — while guaranteeing that results never change unless a callback actually
+    stops the fit.
+  </p>
+
+  <h2>The approach</h2>
+  <ul>
+    <li>
+      Mapped every estimator's fitting loop onto a task tree: root fit, per-target tasks for multi-target
+      Lasso/ElasticNet and per-class tasks for one-vs-rest SGD classifiers, iteration tasks named by solver
+      (<code>lbfgs-iter</code>, <code>sag-iter</code>,
+      <code>cd-iter</code>, …), and CV estimators laid out like grid search with per-fold, per-penalty
+      paths.
+    </li>
+    <li>
+      Specified exact accounting: completed iterations must match the estimator's own <code>n_iter_</code>,
+      and a fit stopped at iteration k must reproduce, attribute for attribute, a fresh <code>max_iter=k</code>
+      fit — with the two cases where that cannot hold (Newton solvers falling back to L-BFGS, and coordinate
+      descent's gap-safe screening after the final pass) carved out and specified separately.
+    </li>
+    <li>
+      Added an <code>objective</code> argument to the task-end hook so callbacks can monitor the actual
+      penalized objective (weighted log-loss, GLM deviance, least squares, Huber loss, SGD objectives) at
+      each completed iteration and each penalty on a CV path, computed on each task's training data.
+    </li>
+  </ul>
+
+  <h2>Verification</h2>
+  <p>
+    Tests assert snapshot equality between stopped fits and equivalent short fits across every supported
+    estimator, verify iteration counts against native attributes, check task-tree structure for CV and
+    multi-target models, and confirm that callbacks never perturb results when they don't stop anything —
+    including under parallel backends.
+  </p>
+</CaseStudy>

@@ -1,0 +1,175 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait-suit.jpg';
+import colonnade from '../assets/graduation-colonnade.jpg';
+import { site, summary } from '../data/resume';
+
+const featured = [
+  {
+    href: '/work/ibis-window-frames/',
+    title: 'SQL window frames in Ibis',
+    blurb:
+      'Designed and validated a long-running coding task adding SQL:2011 GROUPS frames and frame exclusion to Ibis, across 21 backends.',
+  },
+  {
+    href: '/work/sklearn-fit-callbacks/',
+    title: 'Fit callbacks across scikit-learn',
+    blurb:
+      'Extended a callback framework from one logistic-regression solver to 18 linear-model estimators — with exact iteration accounting.',
+  },
+  {
+    href: '/work/statsmodels-effects/',
+    title: 'A marginaleffects API for statsmodels',
+    blurb:
+      'Specified get_effects(): marginal effects, comparisons, and inference for 29 formula-fit model classes.',
+  },
+  {
+    href: '/work/dask-shared-reductions/',
+    title: 'Shared reductions in Dask',
+    blurb:
+      'Made sibling reductions in Dask’s dataframe optimizer share one pass over the data — same results, far fewer tasks.',
+  },
+];
+---
+
+<Base>
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-ink-950 text-white">
+    <Image
+      src={colonnade}
+      alt=""
+      width={1600}
+      class="absolute inset-0 h-full w-full object-cover opacity-40"
+      aria-hidden="true"
+    />
+    <div class="relative mx-auto flex max-w-6xl flex-col items-center gap-10 px-4 py-24 sm:px-6 md:flex-row md:py-32">
+      <div class="flex-1 text-center md:text-left">
+        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{site.name}</h1>
+        <p class="mt-4 text-lg text-ink-200">
+          Data scientist — statistical analysis, ML model evaluation, and analytical review.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
+          <a
+            href="/work/"
+            class="rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-ink-950 shadow transition-colors hover:bg-ink-100"
+          >
+            View my work
+          </a>
+          <a
+            href="/contact/"
+            class="rounded-md border border-white/40 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+          >
+            Get in touch
+          </a>
+        </div>
+      </div>
+      <Image
+        src={portrait}
+        alt="Portrait of Michael Boyd in a suit"
+        width={360}
+        class="h-48 w-48 rounded-full border-4 border-white/20 object-cover shadow-xl md:h-64 md:w-64"
+      />
+    </div>
+  </section>
+
+  <!-- What I do -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <h2 class="text-3xl font-semibold tracking-tight text-ink-950">What I do</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      <div class="rounded-xl border border-ink-200 bg-white p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-ink-950">AI evaluation & benchmarks</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-600">
+          Evaluating AI-generated analytical work — flagging methodological errors, data leakage, and
+          unsupported statistical inferences — and authoring 30+ multi-step analytical benchmarks with
+          calibrated rubrics.
+        </p>
+      </div>
+      <div class="rounded-xl border border-ink-200 bg-white p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-ink-950">Long-running coding-task design</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-600">
+          Designing and validating long-running coding tasks for open-source Python libraries — Ibis,
+          scikit-learn, statsmodels, and Dask — from instruction through tests to verified solutions.
+        </p>
+      </div>
+      <div class="rounded-xl border border-ink-200 bg-white p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-ink-950">Statistical analysis & ML</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-600">
+          Grounded in statistics, A/B testing, and ML model evaluation — with Python, R, SQL, and
+          PySpark in production-grade workflows.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Summary -->
+  <section class="bg-ink-50">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <h2 class="text-3xl font-semibold tracking-tight text-ink-950">Summary</h2>
+      <p class="mt-4 max-w-3xl leading-relaxed text-ink-700">{summary}</p>
+      <div class="mt-6 flex gap-4">
+        <a href="/about/" class="text-sm font-semibold text-accent-700 hover:text-accent-800">
+          More about me →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured work -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="flex items-end justify-between">
+      <h2 class="text-3xl font-semibold tracking-tight text-ink-950">Featured work</h2>
+      <a href="/work/" class="text-sm font-semibold text-accent-700 hover:text-accent-800">
+        All work →
+      </a>
+    </div>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2">
+      {
+        featured.map((item) => (
+          <a
+            href={item.href}
+            class="group rounded-xl border border-ink-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+          >
+            <h3 class="text-lg font-semibold text-ink-950 group-hover:text-accent-700">
+              {item.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-600">{item.blurb}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Education strip -->
+  <section class="border-t border-ink-200 bg-ink-50">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wide text-ink-500">Education</p>
+          <p class="mt-1 text-lg font-semibold text-ink-950">
+            MS, Applied Data Science — University of Southern California
+          </p>
+          <p class="text-sm text-ink-600">BS, Business Administration — USC Marshall School of Business</p>
+        </div>
+        <a href="/education/" class="text-sm font-semibold text-accent-700 hover:text-accent-800">
+          Education details →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <section class="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">
+    <h2 class="text-3xl font-semibold tracking-tight text-ink-950">Let's talk</h2>
+    <p class="mx-auto mt-3 max-w-xl text-ink-600">
+      Open to data science roles and AI evaluation work. Reach me through the contact form, LinkedIn,
+      or GitHub.
+    </p>
+    <a
+      href="/contact/"
+      class="mt-6 inline-block rounded-md bg-accent-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-700"
+    >
+      Contact me
+    </a>
+  </section>
+</Base>

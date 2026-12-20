@@ -1,0 +1,46 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+---
+
+<CaseStudy
+  title="Shared reductions in Dask"
+  description="A long-running coding task: make sibling reductions in Dask's dataframe optimizer — the many aggregates analyses compute over the same data at once — share a single pass instead of duplicating work. I wrote the specification, the test suite, and a reference implementation against a pinned Dask commit; it is not merged upstream."
+  metaDescription="A long-running coding task: make sibling reductions in Dask's dataframe optimizer — the many aggregates analyses compute over the same data at once — share a single pass instead of duplicating work."
+  tags={['Dask', 'Python', 'Query optimization', 'Long-running coding task']}
+>
+  <h2>The problem</h2>
+  <p>
+    Dask's optimizer planned every reduction as its own pass over the data: its own chunk tasks, then
+    its own combine tree, or its own shuffle when the result has several partitions. Real analyses
+    compute several reductions of the same data together — a
+    <code>describe()</code>, a grouped aggregation, a pivot table — so the same partitions were scanned
+    repeatedly. The task: make sibling reductions share one pass, without changing a single result.
+  </p>
+
+  <h2>The approach</h2>
+  <ul>
+    <li>
+      Defined siblinghood precisely: element-wise derivations of the same source partitions, identical
+      grouping, and compatible combine/shuffle plans — including parquet sources filtered differently.
+    </li>
+    <li>
+      Extended sharing to the methods built from reductions: grouped aggregation in its dict, list, and
+      named forms, pivot tables, numeric describe, and standard error — with a config flag that restores
+      the old plans exactly.
+    </li>
+    <li>
+      Required co-partitioned outputs so shared shuffles feed joins and merges partition by partition,
+      with no extra shuffle and no division warnings.
+    </li>
+  </ul>
+
+  <h2>Verification</h2>
+  <p>
+    Tests check result equality against the same plans with sharing switched off — values, dtypes, names,
+    partitions, and divisions — and bound task counts against a reference single-reduction plan.
+    Numerical stability is verified for
+    grouped variance and standard deviation near 1e9 with spread ~1, matching pandas to 1e-6 relative
+    error. Cross-collection planning through <code>compute</code>, <code>optimize</code>, and
+    <code>persist</code> is covered, including persisted collections holding exactly one task per partition.
+  </p>
+</CaseStudy>

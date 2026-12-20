@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import gradGroup from '../assets/graduation-group.jpg';
+import { education, relevantCoursework } from '../data/resume';
+---
+
+<Base
+  title="Education"
+  description="Michael Boyd's education: USC MS in Applied Data Science, BS in Business Administration from USC Marshall, and an exchange semester at the University of Navarra."
+/>
+
+<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+  <h1 class="text-4xl font-bold tracking-tight text-ink-950">Education</h1>
+
+  <div class="mt-10 grid gap-12 md:grid-cols-[1fr_360px]">
+    <div>
+      <div class="space-y-8">
+        {
+          education.map((ed) => (
+            <div>
+              <h2 class="text-xl font-semibold text-ink-950">{ed.school}</h2>
+              <p class="mt-1 text-ink-700">{ed.degree}</p>
+              <p class="text-sm text-ink-500">
+                {ed.location} · {ed.dates}
+              </p>
+              {ed.notes && (
+                <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-ink-600">
+                  {ed.notes.map((n) => (
+                    <li>{n}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))
+        }
+      </div>
+
+      <h2 class="mt-12 text-xl font-semibold text-ink-950">Relevant coursework</h2>
+      <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+        {relevantCoursework.map((c) => (
+          <li class="rounded-md bg-ink-50 px-3 py-2 text-sm text-ink-700">{c}</li>
+        ))}
+      </ul>
+
+      <h2 class="mt-12 text-xl font-semibold text-ink-950">Fellowship</h2>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-700">
+        Correlation One — Data Science for All / Empowerment Fellow (Sep 2021 – Mar 2022). Selected from
+        the top 2% of applicants; completed with honors, building analytics skills in Python, SQL, and
+        Tableau, with weekly deliverables culminating in a live dashboard, datafolio, and capstone
+        presentation.
+      </p>
+
+      <h2 class="mt-12 text-xl font-semibold text-ink-950">Continuing education</h2>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-700">
+        DeepLearning.AI — <em>Prompt Engineering for Vision Models</em>: prompt engineering and fine-tuning
+        for vision models, including training a LoRA adapter on my own GPU (see the{' '}
+        <a href="/about/" class="font-semibold text-accent-700 hover:text-accent-800">about page</a>).
+      </p>
+    </div>
+
+    <aside>
+      <Image
+        src={gradGroup}
+        alt="Michael Boyd with two faculty members in academic regalia at USC graduation"
+        width={360}
+        class="w-full rounded-xl border border-ink-200 object-cover shadow-sm"
+      />
+      <p class="mt-2 text-xs text-ink-400">USC Class of 2026 — with faculty at graduation.</p>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait-suit.jpg';
+import gradPortrait from '../assets/graduation-portrait.jpg';
+import gradGroup from '../assets/graduation-group.jpg';
+import colonnade from '../assets/graduation-colonnade.jpg';
+import loraExample from '../assets/lora-example.png';
+import { site, summary, experience } from '../data/resume';
+---
+
+<Base
+  title="About"
+  description="Biography of Michael Boyd — data scientist, USC MS Applied Data Science, AI evaluation specialist."
+/>
+
+<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+  <div class="grid gap-12 md:grid-cols-[1fr_320px]">
+    <div>
+      <h1 class="text-4xl font-bold tracking-tight text-ink-950">About Michael</h1>
+      <div class="prose-copy mt-6 max-w-2xl">
+        <p>{summary}</p>
+        <p>
+          My work spans evaluating AI-generated analytical deliverables, designing long-running coding
+          tasks for open-source Python libraries, and building classical machine-learning models. I care
+          about methodology that holds up under review: explicit acceptance criteria, calibrated rubrics,
+          and code whose numbers can be traced end to end.
+        </p>
+      </div>
+
+      <h2 class="mt-12 text-2xl font-semibold tracking-tight text-ink-950">Experience</h2>
+      <div class="mt-6 space-y-8">
+        {
+          experience.map((job) => (
+            <div>
+              <h3 class="text-lg font-semibold text-ink-950">{job.role}</h3>
+              <p class="text-sm text-ink-500">
+                {job.org} · {job.location} · {job.dates}
+              </p>
+              <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-700">
+                {job.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+
+      <h2 class="mt-12 text-2xl font-semibold tracking-tight text-ink-950">Generated imagery</h2>
+      <div class="mt-6 flex max-w-2xl flex-col items-start gap-6 sm:flex-row">
+        <Image
+          src={loraExample}
+          alt="AI-generated stylized portrait of a man in a desert landscape, produced with a fine-tuned LoRA model"
+          width={320}
+          class="h-56 w-56 rounded-xl border border-ink-200 object-cover shadow-sm"
+        />
+        <div class="text-sm leading-relaxed text-ink-600">
+          <p>
+            This portrait was generated with a LoRA model I trained myself — writing the training code and
+            running it on my own GPU, following DeepLearning.AI's course{' '}
+            <em>Prompt Engineering for Vision Models</em>. It's an example of the generative side of my
+            work with ML models, alongside evaluation and benchmarking.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="space-y-6">
+      <Image
+        src={portrait}
+        alt="Portrait of Michael Boyd in a suit"
+        width={320}
+        class="w-full rounded-xl border border-ink-200 object-cover shadow-sm"
+      />
+      <Image
+        src={gradPortrait}
+        alt="Michael Boyd in cap and gown at USC graduation, wearing a MICHAEL BOYD stole"
+        width={320}
+        class="w-full rounded-xl border border-ink-200 object-cover shadow-sm"
+      />
+      <p class="text-xs text-ink-400">USC Class of 2026 — Master of Science, Applied Data Science.</p>
+      <div class="flex gap-4 text-sm font-semibold">
+        <a href={site.linkedin} class="text-accent-700 hover:text-accent-800" rel="noopener">LinkedIn</a>
+        <a href={site.github} class="text-accent-700 hover:text-accent-800" rel="noopener">GitHub</a>
+      </div>
+    </aside>
+  </div>
+
+  <div class="mt-16 grid gap-6 sm:grid-cols-2">
+    <figure>
+      <Image
+        src={gradGroup}
+        alt="Michael Boyd with two faculty members in academic regalia at USC graduation"
+        width={800}
+        class="w-full rounded-xl border border-ink-200 object-cover shadow-sm"
+      />
+      <figcaption class="mt-2 text-xs text-ink-400">
+        With faculty at USC graduation — Class of 2026.
+      </figcaption>
+    </figure>
+    <figure>
+      <Image
+        src={colonnade}
+        alt="USC graduation colonnade at dusk"
+        width={800}
+        class="w-full rounded-xl border border-ink-200 object-cover shadow-sm"
+      />
+      <figcaption class="mt-2 text-xs text-ink-400">USC campus colonnade at dusk.</figcaption>
+    </figure>
+  </div>
+</section>

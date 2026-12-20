@@ -1,0 +1,69 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+
+const pdf = '/downloads/dsci-550-big-data-presentation.pdf';
+---
+
+<CaseStudy
+  title="Big Data: How Do Your Data Grow?"
+  description="A reading presentation for DSCI 550 (Data Science at Scale) on Clifford Lynch's article about managing important data long-term — data loss, planning at scale, and who should steward data."
+  tags={['DSCI 550', 'Data management']}
+>
+  <h2>About this presentation</h2>
+  <p>
+    A 12-slide deck presenting Clifford Lynch's article <em>Big Data: How Do Your Data Grow?</em> for
+    DSCI 550, Data Science at Scale. The presentation walks through the article's argument about
+    long-term data management, then evaluates what has changed since it was written.
+  </p>
+
+  <h2>View the presentation</h2>
+  <div class="my-6 overflow-hidden rounded-lg border border-ink-200 shadow-sm">
+    <iframe
+      src={pdf}
+      title="Big Data: How Do Your Data Grow? — presentation slides"
+      class="h-[70vh] w-full bg-white"
+      loading="lazy">
+    </iframe>
+  </div>
+  <p class="text-sm text-ink-500">
+    Having trouble viewing?
+    <a href={pdf} class="font-medium text-accent-600 hover:text-accent-700">Open the PDF</a>
+    in a new tab.
+  </p>
+
+  <h2>What it covers</h2>
+  <ul>
+    <li>
+      <strong>How important data is lost</strong> — misplaced media, natural disasters, and obsolete
+      formats, including the NASA Lunar Recovery Project.
+    </li>
+    <li>
+      <strong>Data planning at scale</strong> — facilities like the Square Kilometre Array (700 TB/sec)
+      whose funding and storage are planned years in advance.
+    </li>
+    <li>
+      <strong>Who should steward data long-term</strong> — Lynch's argument that responsibility should
+      not rest with the scientists who generated it.
+    </li>
+    <li>
+      <strong>Stewardship in practice</strong> — examples from government institutions (NASA planetary
+      science archives, NIH NCBI, Protein Data Bank) and universities, with the benefits (fast access,
+      privacy management) and drawbacks (centralized cyber-security risk) of dedicated data stewards.
+    </li>
+    <li>
+      <strong>Progress since the article was written</strong> — NIH's New Models of Data Stewardship
+      program, cloud search and indexing tools, and services like BioJupies.
+    </li>
+  </ul>
+
+  <h2>Download</h2>
+  <p class="flex flex-wrap gap-3">
+    <a
+      href={pdf}
+      download
+      class="inline-flex items-center gap-2 rounded-md bg-accent-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-700"
+    >
+      Download the PDF (12 slides)
+    </a>
+  </p>
+</CaseStudy>

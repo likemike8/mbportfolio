@@ -1,0 +1,47 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+---
+
+<CaseStudy
+  title="A marginaleffects API for statsmodels"
+  description="A long-running coding task specifying get_effects() — a marginaleffects-style API for computing, contrasting, and testing marginal effects from formula-fitted models in statsmodels. I wrote the specification, the test suite, and a reference implementation against a pinned statsmodels commit; it is not merged upstream."
+  tags={['statsmodels', 'Python', 'Statistics', 'Long-running coding task']}
+>
+  <h2>The problem</h2>
+  <p>
+    R's marginaleffects package made post-estimation inference a one-liner: average marginal effects,
+    contrasts between groups or values, ratios and lifts, all with standard errors. statsmodels users had
+    to assemble this by hand from <code>get_margeff</code> and manual prediction grids. The task: implement
+    <code>get_effects()</code> for formula-fitted models to a precise specification, covering the breadth
+    of statsmodels' models with tight numerical tolerances.
+  </p>
+
+  <h2>The approach</h2>
+  <ul>
+    <li>
+      Specified the full argument surface: variable selection, numeric changes (steps, standard deviations,
+      IQR, min-max) and factor contrasts (reference, sequential, pairwise), comparison types (difference,
+      ratio, lift, log odds ratio), and row aggregation modes including grouped profiles.
+    </li>
+    <li>
+      Defined support across 29 model classes — OLS through GLSAR, robust, quantile, and mixed models,
+      GLMs and GAMs, GEE (including ordinal and nominal), binary, multinomial, and count models
+      (including zero-inflated, hurdle, and truncated), ordered models, beta regression, and survival —
+      with per-model prediction rules and clear errors for unsupported cases.
+    </li>
+    <li>
+      Designed the results object: effect arrays, standard errors, Wald tests, confidence intervals,
+      summaries, and structured labels; plus Rubin's-rules pooling for multiple-imputation results.
+    </li>
+  </ul>
+
+  <h2>Verification</h2>
+  <p>
+    The test suite checks effects against independently derived references — closed-form expressions,
+    statsmodels' own <code>t_test</code> and <code>get_margeff</code> results, and, for a few cases such
+    as splines, finite differences of <code>predict</code> — to tight tolerances (relative error below
+    1e-6, standard errors to 1e-5). It also validates every contrast and aggregation mode, exercises
+    hypothesis-testing transforms, and asserts precise error behavior for invalid inputs — unknown
+    variables, missing data, undefined results.
+  </p>
+</CaseStudy>

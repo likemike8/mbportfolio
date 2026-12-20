@@ -1,0 +1,49 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+---
+
+<CaseStudy
+  title="SQL window frames in Ibis"
+  description="A long-running coding task: add SQL:2011 GROUPS window frames and frame exclusion to Ibis — a Python dataframe library that compiles expressions to SQL across many backends. I wrote the specification, the test suite, and a reference implementation against a pinned Ibis commit; the feature is not merged upstream."
+  metaDescription="A long-running coding task: add SQL:2011 GROUPS window frames and frame exclusion to Ibis — a Python dataframe library that compiles expressions to SQL across many backends."
+  tags={['Ibis', 'Python', 'SQL', 'Long-running coding task']}
+>
+  <h2>The problem</h2>
+  <p>
+    Ibis window expressions supported only <code>rows</code> and <code>range</code> frames. SQL:2011 also
+    defines <code>GROUPS</code> frames — windows counted in peer groups, where rows that tie on every sort
+    key move together — and frame exclusion (<code>EXCLUDE CURRENT ROW / TIES / GROUP</code>), which lets
+    analysts compute, for example, a trailing average that omits the current row or its ties. Neither
+    existed in Ibis, and adding them touches every layer of the library — expression construction,
+    validation, and SQL compilation for 21 backends — while existing reprs and generated SQL must stay
+    unchanged.
+  </p>
+
+  <h2>The approach</h2>
+  <ul>
+    <li>
+      Designed a coherent API: a keyword-only <code>groups=(start, end)</code> argument beside
+      <code>rows</code>/<code>range</code>, new window helpers mirroring the existing ones, and an
+      <code>exclude</code> argument on every window entry point including the cumulative methods.
+    </li>
+    <li>
+      Specified precise semantics: peer-group counting, interaction with chained <code>.over()</code>
+      calls and grouped mutations, merge rules when windows combine, and the requirement that ranking and
+      offset functions ignore frames entirely.
+    </li>
+    <li>
+      Defined a two-track backend strategy: backends with native support emit their own SQL; the rest get
+      deterministic rewrites into windows their frames can run, with explicit errors where a rewrite is
+      impossible — nothing silently dropped.
+    </li>
+  </ul>
+
+  <h2>Verification</h2>
+  <p>
+    The task ships with a test suite that checks semantics against SQL:2011 rules — including numerical
+    tolerance for rewritten windows across decimals, strings, timestamps, and extreme floats — plus
+    per-backend compilation tests, error-path tests for unsupported combinations, and performance checks
+    ensuring rewrites stay within a small constant factor of native windows even on 100,000-row
+    partitions. A reference solution demonstrates the full feature set end to end.
+  </p>
+</CaseStudy>

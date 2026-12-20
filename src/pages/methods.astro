@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+
+const methods = [
+  {
+    title: 'Benchmark design',
+    body: 'Turning open-ended business and quantitative questions into verifiable workflows — ingestion, cleaning, statistical analysis, visualization — with explicit acceptance criteria. 30+ multi-step analytical benchmarks authored on public datasets.',
+  },
+  {
+    title: 'Rubric calibration',
+    body: 'Designing fine-grained grading rubrics that score factual accuracy, analytical depth, and code maintainability — then calibrating them against peer reviews to uphold a strict quality bar.',
+  },
+  {
+    title: 'Failure-mode analysis',
+    body: 'Systematic comparison of competing model responses, documenting recurring defects in data manipulation and code synthesis so they can inform RLHF and post-training iteration.',
+  },
+  {
+    title: 'Code audit',
+    body: 'Auditing and debugging AI-generated Python, SQL, and PySpark for numerical accuracy, algorithmic complexity, and API compliance — with reference patches that resolve silent logic and boundary failures.',
+  },
+];
+---
+
+<Base
+  title="Methods"
+  description="How Michael Boyd evaluates AI-generated analytical work: benchmark design, rubric calibration, failure-mode analysis, and code audit."
+/>
+
+<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+  <h1 class="text-4xl font-bold tracking-tight text-ink-950">Methods</h1>
+  <p class="mt-4 max-w-2xl text-ink-600">
+    The evaluation methodology behind my AI-evaluation work — general practice, not proprietary templates.
+  </p>
+
+  <div class="mt-10 grid gap-6 sm:grid-cols-2">
+    {
+      methods.map((m) => (
+        <div class="rounded-xl border border-ink-200 bg-white p-6 shadow-sm">
+          <h2 class="text-lg font-semibold text-ink-950">{m.title}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-600">{m.body}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="prose-copy mt-12 max-w-3xl">
+    <h2>What I look for in analytical work</h2>
+    <ul>
+      <li><strong>Methodological errors</strong> — wrong test for the data-generating process, leaked information between train and evaluation, or conclusions that outrun the evidence.</li>
+      <li><strong>Data leakage</strong> — statistics computed on data the model should not have seen, directly or through preprocessing.</li>
+      <li><strong>Unsupported statistical inferences</strong> — p-values, confidence intervals, and effect sizes that the design cannot actually justify.</li>
+      <li><strong>Silent code failures</strong> — logic and boundary errors that run without raising but produce wrong numbers.</li>
+    </ul>
+    <p>
+      The same discipline applies to the long-running coding tasks I design for open-source libraries:
+      precise specifications, tests that encode the semantics rather than the implementation, and reference
+      solutions that demonstrate the feature end to end. See the <a href="/work/" class="font-semibold text-accent-700 hover:text-accent-800">work index</a>
+      for examples.
+    </p>
+  </div>
+</section>

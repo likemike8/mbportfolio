@@ -1,0 +1,39 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+---
+
+<CaseStudy
+  title="Transfer learning for image classification"
+  description="Trained and compared four pre-trained convolutional networks — ResNet50, ResNet101, EfficientNetB0, and VGG16 — to classify six scene categories, using Keras with data augmentation."
+  tags={['Keras', 'TensorFlow', 'Deep learning', 'Computer vision']}
+>
+  <h2>The problem</h2>
+  <p>
+    Classifying scene categories from limited data is a classic transfer-learning scenario: training a deep
+    network from scratch would overfit, but pre-trained networks already encode rich visual features. The
+    project compared how four architectures adapt to a new six-class problem under an identical protocol.
+  </p>
+
+  <h2>The approach</h2>
+  <ul>
+    <li>
+      Used four pre-trained CNNs as backbones — ResNet50, ResNet101, EfficientNetB0, and VGG16 — replacing
+      the classification heads for six scene categories.
+    </li>
+    <li>
+      Trained only the penultimate layers while keeping backbones frozen, with image augmentation (cropping,
+      flipping, rotation) to regularize the small training set.
+    </li>
+    <li>
+      Held the pipeline constant across architectures so accuracy differences reflected the backbones, not
+      protocol drift.
+    </li>
+  </ul>
+
+  <h2>Verification</h2>
+  <p>
+    Models were compared on held-out validation accuracy with training curves inspected for overfitting, and
+    the augmentation strategy was validated by comparing frozen-head baselines against augmented runs. The
+    full pipeline is reproducible in Keras/TensorFlow from the project notebook.
+  </p>
+</CaseStudy>
